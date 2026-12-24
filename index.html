@@ -54,23 +54,13 @@
   @keyframes swing { from { transform: rotate(-19deg); } to { transform: rotate(19deg); } }
   .climb { animation: climb 9s ease-in-out infinite; }
   @keyframes climb { 0%, 8% { transform: translateY(0); } 40%, 58% { transform: translateY(-250px); } 64% { transform: translateY(-238px); } 92%, 100% { transform: translateY(0); } }
-  .hand { transform-origin: 50% 100%; animation: wave .55s ease-in-out infinite alternate; }
-  @keyframes wave { from { transform: rotate(-22deg); } to { transform: rotate(24deg); } }
-  .armA, .armB, .legA, .legB { transform-origin: 50% 0; }
-  .armA { animation: run .3s ease-in-out infinite alternate; } .armB { animation: run .3s ease-in-out infinite alternate-reverse; }
-  .legA { animation: stride .42s ease-in-out infinite alternate; } .legB { animation: stride .42s ease-in-out infinite alternate-reverse; }
-  @keyframes run { from { transform: rotate(-58deg); } to { transform: rotate(58deg); } }
-  @keyframes stride { from { transform: rotate(-32deg); } to { transform: rotate(32deg); } }
-  .bob { animation: bob .3s ease-in-out infinite alternate; } .bob.slow { animation-duration: .42s; }
-  @keyframes bob { to { transform: translateY(-12px); } }
+  .film { transform-box: fill-box; }
+  .run { animation: film .62s steps(8) infinite; } .stalk { animation: film .85s steps(8) infinite; } .four { animation: film .9s steps(4) infinite; } .six { animation: film .75s steps(6) infinite; }
+  @keyframes film { to { transform: translateX(-100%); } }
   .go, .back { transform-box: view-box !important; animation: go 18s linear infinite; }
   .back { animation-name: back; }
   @keyframes go { 0% { transform: translate(-520px, 0); } 42% { transform: translate(2250px, 0); } 42.01%, 100% { transform: translate(-900px, 0); } }
   @keyframes back { 0%, 50% { transform: translate(2500px, 0); } 92%, 100% { transform: translate(-700px, 0); } }
-  .smash { transform-origin: 0 100%; animation: smash .5s ease-in infinite alternate; }
-  @keyframes smash { from { transform: rotate(-38deg); } to { transform: rotate(30deg); } }
-  .blink { animation: blink 5s infinite; transform-origin: 50% 50%; }
-  @keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }
 
   /* ---------- lo demas ---------- */
   main { max-width: 1080px; margin: 0 auto; padding: 72px 20px 40px; }
@@ -107,12 +97,7 @@
 <header class="hero">
   <svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <defs>
-      <pattern id="knit" width="10" height="9" patternUnits="userSpaceOnUse"><rect width="10" height="9" fill="#8a4b22"/><path d="M0 1 L5 6 L10 1" fill="none" stroke="#6f3916" stroke-width="2"/></pattern>
-      <pattern id="knit2" width="10" height="9" patternUnits="userSpaceOnUse"><rect width="10" height="9" fill="#3f7fa8"/><path d="M0 1 L5 6 L10 1" fill="none" stroke="#2f6488" stroke-width="2"/></pattern>
-      <pattern id="knit3" width="10" height="9" patternUnits="userSpaceOnUse"><rect width="10" height="9" fill="#c4563f"/><path d="M0 1 L5 6 L10 1" fill="none" stroke="#a1402c" stroke-width="2"/></pattern>
 
-      <!-- cabeza de mono, centrada -->
-      <g id="face"><ellipse cx="0" cy="7" rx="25" ry="22" fill="#f3dcb8"/><g class="blink"><circle cx="-10" cy="-1" r="5.5" fill="#22261f"/><circle cx="10" cy="-1" r="5.5" fill="#22261f"/><circle cx="-8.300000000000001" cy="-3" r="1.8" fill="#fff"/><circle cx="11.7" cy="-3" r="1.8" fill="#fff"/></g></g>
       <g id="pine"><path d="M0 -330 L72 -190 L40 -196 L104 -92 L56 -100 L128 20 L-128 20 L-56 -100 L-104 -92 L-40 -196 L-72 -190 Z"/><rect x="-15" y="18" width="30" height="60" fill="#4a2f1c"/></g>
     </defs>
 
@@ -125,61 +110,15 @@
     <g fill="#4b5580"><use href="#pine" transform="translate(120 640) scale(.62)"/><use href="#pine" transform="translate(300 650) scale(.5)"/><use href="#pine" transform="translate(500 645) scale(.66)"/><use href="#pine" transform="translate(690 640) scale(.48)"/><use href="#pine" transform="translate(900 640) scale(.6)"/><use href="#pine" transform="translate(1090 645) scale(.5)"/><use href="#pine" transform="translate(1290 635) scale(.68)"/><use href="#pine" transform="translate(1480 640) scale(.55)"/></g>
     <path d="M0 720 Q260 650 560 700 T1120 690 T1600 680 V900 H0 Z" fill="#2c6a49"/>
 
-    <!-- la persecucion: ida, el Wendigo detras del mono -->
-    <g transform="translate(0 142) scale(.8)"><g class="go">
-      <g transform="translate(330 668)">
-        <g class="bob">
-          <path d="M-20 -58 Q0 -72 20 -58 L15 0 Q0 8 -15 0 Z" fill="url(#knit)"/>
-          <g class="armA"><path d="M-7 -52 L7 -52 L5 16 L-5 16 Z" fill="url(#knit)"/><circle cx="0" cy="18" r="10" fill="#f3efe6"/></g>
-          <g class="armB"><path d="M-7 -52 L7 -52 L5 16 L-5 16 Z" fill="url(#knit)"/><circle cx="0" cy="18" r="10" fill="#f3efe6"/></g>
-          <circle cx="4" cy="-86" r="31" fill="url(#knit)"/><g transform="translate(8 -84)"><use href="#face"/><ellipse cx="2" cy="18" rx="8" ry="9" fill="#5a2018"/></g>
-          <g fill="#8fd3ff"><path d="M-38 -108 q-8 10 0 14 q8 -4 0 -14Z"/><path d="M-50 -86 q-7 9 0 12 q7 -3 0 -12Z"/></g>
-        </g>
-      </g>
-      <g transform="translate(70 700)">
-        <g class="legA"><path d="M-8 -116 L8 -116 L14 -56 L5 0 L20 6 L-6 6 L2 -56 Z" fill="#3a3140"/></g>
-        <g class="legB"><path d="M-8 -116 L8 -116 L14 -56 L5 0 L20 6 L-6 6 L2 -56 Z" fill="#2c2532"/></g>
-        <g class="bob slow">
-          <path d="M-26 -196 Q10 -226 34 -190 L16 -104 L-16 -104 Z" fill="#3a3140"/>
-          <path d="M-14 -178 L16 -174 M-12 -160 L16 -156 M-10 -142 L14 -138" stroke="#d9cfb8" stroke-width="5" stroke-linecap="round"/>
-          <path d="M18 -192 L78 -164 L128 -184 M20 -184 L74 -142 L122 -148" stroke="#3a3140" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M128 -184 l16 -9 M128 -184 l18 0 M128 -184 l14 9 M122 -148 l16 -8 M122 -148 l18 1 M122 -148 l13 10" stroke="#e8dfc9" stroke-width="5" stroke-linecap="round"/>
-          <path d="M8 -238 Q26 -262 54 -244 L86 -222 Q88 -208 66 -208 L26 -206 Q6 -214 8 -238 Z" fill="#e8dfc9"/>
-          <path d="M46 -209 l5 8 l5 -8 l5 8 l5 -8 l5 8 l5 -8" fill="#fff" stroke="#b9ad92" stroke-width="1.5"/>
-          <circle cx="42" cy="-231" r="8" fill="#1b1620"/><circle cx="44" cy="-231" r="3.5" fill="#ffb53c"/>
-          <path d="M20 -246 Q-4 -282 -22 -330 M6 -274 L-34 -290 M-6 -298 L16 -326 M32 -250 Q40 -292 28 -338 M37 -286 L66 -306 M34 -312 L8 -334" stroke="#bda883" stroke-width="7" fill="none" stroke-linecap="round"/>
-        </g>
-      </g>
+    <!-- la persecucion: ida, el Wendigo detras del mono; vuelta: ahora el mono trae un martillo. Son fotos del juego -->
+    <g class="go">
+      <svg x="268.8" y="556.3" width="262.5" height="262.5" viewBox="0 0 230 230"><image class="film run" width="1840" height="230" href="corre.png"/></svg>
+      <svg x="-61.2" y="423.5" width="362.4" height="405" viewBox="0 0 340 380"><image class="film stalk" width="2720" height="380" href="wendigo.png"/></svg>
     </g>
-
-    </g>
-    <!-- vuelta: ahora el mono trae un martillo -->
-    <g transform="translate(0 142) scale(.8)"><g class="back">
-      <g transform="translate(70 700) scale(-1 1)">
-        <g class="legA"><path d="M-8 -116 L8 -116 L14 -56 L5 0 L20 6 L-6 6 L2 -56 Z" fill="#3a3140"/></g>
-        <g class="legB"><path d="M-8 -116 L8 -116 L14 -56 L5 0 L20 6 L-6 6 L2 -56 Z" fill="#2c2532"/></g>
-        <g class="bob slow">
-          <path d="M-26 -196 Q10 -226 34 -190 L16 -104 L-16 -104 Z" fill="#3a3140"/>
-          <path d="M-14 -178 L16 -174 M-12 -160 L16 -156 M-10 -142 L14 -138" stroke="#d9cfb8" stroke-width="5" stroke-linecap="round"/>
-          <path d="M18 -190 L52 -246 L40 -300 M-18 -188 L-52 -240 L-40 -296" stroke="#3a3140" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M8 -238 Q26 -262 54 -244 L86 -222 Q88 -208 66 -208 L26 -206 Q6 -214 8 -238 Z" fill="#e8dfc9"/>
-          <ellipse cx="68" cy="-206" rx="11" ry="9" fill="#5a2018"/>
-          <circle cx="42" cy="-232" r="11" fill="#1b1620"/><circle cx="42" cy="-232" r="7" fill="#fff"/><circle cx="39" cy="-232" r="2.6" fill="#1b1620"/>
-          <path d="M20 -246 Q-4 -282 -22 -330 M6 -274 L-34 -290 M-6 -298 L16 -326 M32 -250 Q40 -292 28 -338 M37 -286 L66 -306 M34 -312 L8 -334" stroke="#bda883" stroke-width="7" fill="none" stroke-linecap="round"/>
-          <g fill="#8fd3ff"><path d="M-22 -250 q-9 12 0 16 q9 -4 0 -16Z"/><path d="M-40 -224 q-8 10 0 14 q8 -4 0 -14Z"/></g>
-        </g>
-      </g>
-      <g transform="translate(330 668) scale(-1 1)">
-        <g class="bob">
-          <path d="M-20 -58 Q0 -72 20 -58 L15 0 Q0 8 -15 0 Z" fill="url(#knit)"/>
-          <g class="armA"><path d="M-7 -52 L7 -52 L5 16 L-5 16 Z" fill="url(#knit)"/><circle cx="0" cy="18" r="10" fill="#f3efe6"/></g>
-          <g class="smash"><path d="M4 -56 L46 -92" stroke="#7a4120" stroke-width="14" stroke-linecap="round"/><path d="M40 -80 L62 -150" stroke="#c98f4e" stroke-width="8" stroke-linecap="round"/><rect x="28" y="-184" width="74" height="42" rx="12" fill="#ff5a4d" transform="rotate(17 65 -163)"/><circle cx="47" cy="-92" r="10" fill="#f3efe6"/></g>
-          <circle cx="4" cy="-86" r="31" fill="url(#knit)"/><g transform="translate(8 -84)"><use href="#face"/><path d="M-9 14 Q2 27 13 14 Z" fill="#5a2018"/><path d="M-19 -13 L-4 -8 M19 -13 L4 -8" stroke="#22261f" stroke-width="4" stroke-linecap="round"/></g>
-        </g>
-      </g>
-    </g>
-
-    </g>
+    <g class="back"><g transform="scale(-1 1)">
+      <svg x="-567.9" y="453" width="295.8" height="364" viewBox="0 0 260 320"><image class="film run" width="2080" height="320" href="martillo.png"/></svg>
+      <svg x="-311.7" y="400.3" width="363.4" height="427.5" viewBox="0 0 340 400"><image class="film stalk" width="2720" height="400" href="wendigo-huye.png"/></svg>
+    </g></g>
     <!-- arboles de delante -->
     <path d="M0 770 Q360 720 760 762 T1600 742 V900 H0 Z" fill="#1a4537"/>
     <g fill="#1f5641"><use href="#pine" transform="translate(-10 800) scale(1.25)"/><use href="#pine" transform="translate(1620 790) scale(1.35)"/></g>
@@ -188,28 +127,14 @@
     <g transform="translate(60 130)">
     <path d="M1180 880 Q1196 560 1176 250 L1226 250 Q1222 560 1244 880 Z" fill="#5d3b22"/>
     <g fill="#24634a"><circle cx="1200" cy="230" r="98"/><circle cx="1116" cy="268" r="66"/><circle cx="1290" cy="262" r="72"/><circle cx="1206" cy="150" r="70"/></g>
-    <g class="climb"><g transform="translate(1210 690)">
-      <path d="M-24 -30 Q-52 -70 -26 -96 M24 -20 Q56 -50 30 -76" stroke="#2f6488" stroke-width="17" fill="none" stroke-linecap="round"/>
-      <circle cx="-24" cy="-98" r="11" fill="#f3efe6"/><circle cx="29" cy="-78" r="11" fill="#f3efe6"/>
-      <path d="M-26 -44 Q0 -58 26 -44 L20 26 Q0 36 -20 26 Z" fill="url(#knit2)"/><circle cx="0" cy="-72" r="33" fill="url(#knit2)"/><g transform="translate(0 -70)"><use href="#face"/><path d="M-9 15 Q0 23 9 15" stroke="#22261f" stroke-width="3" fill="none" stroke-linecap="round"/></g>
-    </g></g></g>
-
+    <g class="climb"><svg x="1097.7" y="545.7" width="188.6" height="264" viewBox="0 0 200 280"><image class="film four" width="800" height="280" href="trepa.png"/></svg></g></g>
     <!-- monos en lianas -->
-    <g class="swing one"><path d="M250 -20 V420" stroke="#3f7a4d" stroke-width="9"/><g transform="translate(250 470)">
-      <path d="M-14 -40 Q-34 -80 -3 -112 M16 -40 Q32 -64 4 -88" stroke="#a1402c" stroke-width="17" fill="none" stroke-linecap="round"/><circle cx="0" cy="-114" r="11" fill="#f3efe6"/><circle cx="2" cy="-86" r="11" fill="#f3efe6"/>
-      <path d="M-26 14 Q0 0 26 14 L20 82 Q0 92 -20 82 Z" fill="url(#knit3)"/><circle cx="0" cy="-14" r="33" fill="url(#knit3)"/><g transform="translate(0 -12)"><use href="#face"/><path d="M-10 13 Q0 29 10 13 Z" fill="#5a2018"/></g></g></g>
-    <g class="swing two"><path d="M1370 -20 V330" stroke="#3f7a4d" stroke-width="8"/><g transform="translate(1370 376) scale(.88)">
-      <path d="M-14 -40 Q-34 -80 -3 -112 M16 -40 Q32 -64 4 -88" stroke="#6f3916" stroke-width="17" fill="none" stroke-linecap="round"/><circle cx="0" cy="-114" r="11" fill="#f3efe6"/><circle cx="2" cy="-86" r="11" fill="#f3efe6"/>
-      <path d="M-26 14 Q0 0 26 14 L20 82 Q0 92 -20 82 Z" fill="url(#knit)"/><circle cx="0" cy="-14" r="33" fill="url(#knit)"/><g transform="translate(0 -12)"><use href="#face"/><path d="M-10 13 Q0 29 10 13 Z" fill="#5a2018"/></g></g></g>
-
+    <g class="swing one"><path d="M250 -20 V420" stroke="#3f7a4d" stroke-width="9"/><svg x="125.6" y="292.1" width="220.8" height="288.8" viewBox="0 0 260 340"><image class="still" width="260" height="340" href="cuelga1.png"/></svg></g>
+    <g class="swing two"><path d="M1370 -20 V330" stroke="#3f7a4d" stroke-width="8"/><svg x="1257.6" y="209.8" width="200.7" height="262.5" viewBox="0 0 260 340"><image class="still" width="260" height="340" href="cuelga2.png"/></svg></g>
     <!-- mono que saluda, sentado en un tronco -->
     <g transform="translate(560 836)">
       <rect x="-112" y="4" width="224" height="50" rx="25" fill="#5d3b22"/><circle cx="96" cy="29" r="22" fill="#a9794c"/><circle cx="96" cy="29" r="12" fill="none" stroke="#7a5230" stroke-width="3"/>
-      <path d="M22 -52 Q46 -20 30 4" stroke="#7a4120" stroke-width="18" fill="none" stroke-linecap="round"/><circle cx="29" cy="6" r="11" fill="#f3efe6"/>
-      <path d="M-28 -62 Q0 -76 28 -62 L22 6 Q0 16 -22 6 Z" fill="url(#knit)"/>
-      <g class="hand"><path d="M-24 -56 L-54 -120" stroke="#7a4120" stroke-width="18" stroke-linecap="round"/><circle cx="-56" cy="-126" r="13" fill="#f3efe6"/></g>
-      <circle cx="0" cy="-94" r="36" fill="url(#knit)"/><g transform="translate(0 -92) scale(1.1)"><use href="#face"/><path d="M-10 13 Q0 28 10 13 Z" fill="#5a2018"/></g>
-      <path d="M-34 -118 Q0 -152 34 -118 Z" fill="#ffc93c"/><rect x="-42" y="-122" width="84" height="9" rx="4" fill="#e0a526"/>
+      <svg x="-131.3" y="-243.5" width="262.5" height="280" viewBox="0 0 300 320"><image class="film six" width="1800" height="320" href="saluda.png"/></svg>
     </g>
     <path d="M0 872 Q400 846 820 868 T1600 858 V900 H0 Z" fill="#14352d"/>
   </svg>
