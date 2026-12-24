@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MonoTag: descarga el juego</title>
+<meta name="description" content="Corre, trepa y escapa del Wendigo con tus propios brazos. MonoTag es gratis para Windows, realidad virtual y celular Android.">
+<meta name="theme-color" content="#1d2b4f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%238a4b22'/><ellipse cx='16' cy='18' rx='9' ry='8' fill='%23f3dcb8'/><circle cx='12.5' cy='15' r='2' fill='%23222'/><circle cx='19.5' cy='15' r='2' fill='%23222'/><path d='M12 21q4 3 8 0' stroke='%23222' stroke-width='1.6' fill='none'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --night: #1d2b4f; --dusk: #4a4f86; --glow: #f3a36b;
+    --leaf: #2c6a49; --leaf-deep: #1a4537; --ground: #14352d;
+    --felt: #f8ecd6; --ink: #22261f; --banana: #ffc93c; --fur: #8a4b22;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--ground); color: var(--felt); font: 500 1.06rem/1.6 Nunito, system-ui, sans-serif; }
+  h1, h2, h3 { font-family: "Lilita One", Nunito, system-ui, sans-serif; font-weight: 400; line-height: 1.05; margin: 0; text-wrap: balance; }
+  a { color: inherit; }
+  :focus-visible { outline: 4px solid #fff; outline-offset: 4px; }
+
+  /* ---------- portada ---------- */
+  .hero { position: relative; min-height: 100svh; overflow: hidden; background: linear-gradient(#1d2b4f 0%, #4a4f86 42%, #c97f7c 66%, #f3a36b 80%); }
+  .scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .front { position: relative; padding: clamp(28px, 6vh, 72px) 20px max(44vh, 330px); text-align: center; }
+  h1 { font-size: clamp(3.3rem, 14vw, 9.5rem); color: var(--banana); letter-spacing: .01em; text-shadow: 0 .05em 0 #a85c12, 0 .1em .25em rgba(10,16,40,.45); }
+  .lead { max-width: 32ch; margin: 18px auto 28px; font-size: clamp(1.15rem, 2.4vw, 1.5rem); font-weight: 700; line-height: 1.35; text-shadow: 0 2px 8px rgba(15,22,50,.6); }
+  .gets { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; padding: 0; margin: 0; list-style: none; }
+  .get {
+    position: relative; display: grid; grid-template-columns: 44px auto; column-gap: 14px; align-items: center; text-align: left;
+    min-width: 262px; padding: 17px 26px 17px 20px; border-radius: 20px; text-decoration: none;
+    background: var(--felt); color: var(--ink); box-shadow: 0 7px 0 #c3a679; transition: transform .12s, box-shadow .12s;
+  }
+  .get::after { content: ""; position: absolute; inset: 6px; border: 2px dashed #cdb188; border-radius: 15px; pointer-events: none; }
+  .get:hover { transform: translateY(-3px); box-shadow: 0 10px 0 #c3a679; }
+  .get:active { transform: translateY(5px); box-shadow: 0 2px 0 #c3a679; }
+  .get svg { width: 44px; height: 44px; }
+  .get b { display: block; font: 400 1.38rem/1.1 "Lilita One", Nunito, sans-serif; }
+  .get span { font-size: .93rem; font-weight: 700; color: #6a5c45; }
+  .get.mine { background: var(--banana); box-shadow: 0 7px 0 #b97812; }
+  .get.mine::after { border-color: #c98a1b; }
+  .get.mine span { color: #5b3c05; }
+  .get.soon { cursor: default; background: #ded3bf; }
+  .get.soon:hover, .get.soon:active { transform: none; box-shadow: 0 7px 0 #c3a679; }
+
+  /* ---------- animaciones ---------- */
+  .scene g { transform-box: fill-box; }
+  .swing { transform-box: view-box !important; animation: swing 3.4s ease-in-out infinite alternate; }
+  .swing.one { transform-origin: 250px 60px; } .swing.two { transform-origin: 1370px 40px; animation-duration: 4.1s; animation-delay: -1.7s; }
+  @keyframes swing { from { transform: rotate(-19deg); } to { transform: rotate(19deg); } }
+  .climb { animation: climb 9s ease-in-out infinite; }
+  @keyframes climb { 0%, 8% { transform: translateY(0); } 40%, 58% { transform: translateY(-250px); } 64% { transform: translateY(-238px); } 92%, 100% { transform: translateY(0); } }
+  .hand { transform-origin: 50% 100%; animation: wave .55s ease-in-out infinite alternate; }
+  @keyframes wave { from { transform: rotate(-22deg); } to { transform: rotate(24deg); } }
+  .armA, .armB, .legA, .legB { transform-origin: 50% 0; }
+  .armA { animation: run .3s ease-in-out infinite alternate; } .armB { animation: run .3s ease-in-out infinite alternate-reverse; }
+  .legA { animation: stride .42s ease-in-out infinite alternate; } .legB { animation: stride .42s ease-in-out infinite alternate-reverse; }
+  @keyframes run { from { transform: rotate(-58deg); } to { transform: rotate(58deg); } }
+  @keyframes stride { from { transform: rotate(-32deg); } to { transform: rotate(32deg); } }
+  .bob { animation: bob .3s ease-in-out infinite alternate; } .bob.slow { animation-duration: .42s; }
+  @keyframes bob { to { transform: translateY(-12px); } }
+  .go, .back { transform-box: view-box !important; animation: go 18s linear infinite; }
+  .back { animation-name: back; }
+  @keyframes go { 0% { transform: translate(-520px, 0); } 42% { transform: translate(2250px, 0); } 42.01%, 100% { transform: translate(-900px, 0); } }
+  @keyframes back { 0%, 50% { transform: translate(2500px, 0); } 92%, 100% { transform: translate(-700px, 0); } }
+  .smash { transform-origin: 0 100%; animation: smash .5s ease-in infinite alternate; }
+  @keyframes smash { from { transform: rotate(-38deg); } to { transform: rotate(30deg); } }
+  .blink { animation: blink 5s infinite; transform-origin: 50% 50%; }
+  @keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }
+
+  /* ---------- lo demas ---------- */
+  main { max-width: 1080px; margin: 0 auto; padding: 72px 20px 40px; }
+  section + section { margin-top: 88px; }
+  h2 { font-size: clamp(2rem, 5vw, 3.1rem); color: var(--banana); margin-bottom: 14px; }
+  main p { max-width: 62ch; margin: 0 0 1em; }
+  .shots { display: grid; grid-template-columns: 1.6fr 1fr; gap: 14px; margin-top: 28px; }
+  .shots figure { margin: 0; position: relative; overflow: hidden; border-radius: 18px; background: var(--leaf-deep); }
+  .shots figure:first-child { grid-row: span 2; }
+  .shots img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .shots figcaption { position: absolute; left: 12px; bottom: 12px; padding: 5px 14px; border-radius: 99px; background: var(--felt); color: var(--ink); font-weight: 800; font-size: .95rem; }
+  details { background: var(--leaf-deep); border-radius: 18px; margin-top: 14px; }
+  summary { cursor: pointer; padding: 18px 24px; font: 400 1.35rem/1.2 "Lilita One", Nunito, sans-serif; }
+  details ol { margin: 0; padding: 0 28px 22px 48px; }
+  details li { padding: 4px 0; max-width: 60ch; }
+  details p { padding: 0 28px 20px 24px; }
+  footer { border-top: 2px dashed #2f5a4b; margin-top: 88px; padding-top: 24px; font-size: .95rem; color: #b9cdbd; }
+
+  @media (max-width: 640px) {
+    .get { width: 100%; max-width: 340px; }
+    .shots { grid-template-columns: 1fr; }
+    .front { padding-bottom: 400px; }
+    .scene { top: auto; bottom: 0; height: 520px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .scene * { animation-play-state: paused !important; }
+    .go { animation: none; transform: translate(560px, 0); } .back { animation: none; transform: translate(2300px, 0); }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <pattern id="knit" width="10" height="9" patternUnits="userSpaceOnUse"><rect width="10" height="9" fill="#8a4b22"/><path d="M0 1 L5 6 L10 1" fill="none" stroke="#6f3916" stroke-width="2"/></pattern>
+      <pattern id="knit2" width="10" height="9" patternUnits="userSpaceOnUse"><rect width="10" height="9" fill="#3f7fa8"/><path d="M0 1 L5 6 L10 1" fill="none" stroke="#2f6488" stroke-width="2"/></pattern>
+      <pattern id="knit3" width="10" height="9" patternUnits="userSpaceOnUse"><rect width="10" height="9" fill="#c4563f"/><path d="M0 1 L5 6 L10 1" fill="none" stroke="#a1402c" stroke-width="2"/></pattern>
+
+      <!-- cabeza de mono, centrada -->
+      <g id="face"><ellipse cx="0" cy="7" rx="25" ry="22" fill="#f3dcb8"/><g class="blink"><circle cx="-10" cy="-1" r="5.5" fill="#22261f"/><circle cx="10" cy="-1" r="5.5" fill="#22261f"/><circle cx="-8.300000000000001" cy="-3" r="1.8" fill="#fff"/><circle cx="11.7" cy="-3" r="1.8" fill="#fff"/></g></g>
+      <g id="pine"><path d="M0 -330 L72 -190 L40 -196 L104 -92 L56 -100 L128 20 L-128 20 L-56 -100 L-104 -92 L-40 -196 L-72 -190 Z"/><rect x="-15" y="18" width="30" height="60" fill="#4a2f1c"/></g>
+    </defs>
+
+    <!-- luna y estrellas -->
+    <circle cx="1260" cy="150" r="62" fill="#fbeecb"/><circle cx="1240" cy="136" r="11" fill="#eedcae"/><circle cx="1281" cy="168" r="16" fill="#eedcae"/>
+    <g fill="#fff"><circle cx="120" cy="110" r="3"/><circle cx="420" cy="60" r="2.5"/><circle cx="560" cy="170" r="2"/><circle cx="760" cy="50" r="3"/><circle cx="960" cy="140" r="2.5"/><circle cx="1080" cy="60" r="2"/><circle cx="1500" cy="210" r="3"/><circle cx="330" cy="230" r="2"/></g>
+
+    <!-- montes y arboles del fondo -->
+    <path d="M0 640 Q200 520 420 600 T860 580 T1240 600 T1600 560 V900 H0 Z" fill="#6a5a86"/>
+    <g fill="#4b5580"><use href="#pine" transform="translate(120 640) scale(.62)"/><use href="#pine" transform="translate(300 650) scale(.5)"/><use href="#pine" transform="translate(500 645) scale(.66)"/><use href="#pine" transform="translate(690 640) scale(.48)"/><use href="#pine" transform="translate(900 640) scale(.6)"/><use href="#pine" transform="translate(1090 645) scale(.5)"/><use href="#pine" transform="translate(1290 635) scale(.68)"/><use href="#pine" transform="translate(1480 640) scale(.55)"/></g>
+    <path d="M0 720 Q260 650 560 700 T1120 690 T1600 680 V900 H0 Z" fill="#2c6a49"/>
+
+    <!-- la persecucion: ida, el Wendigo detras del mono -->
+    <g transform="translate(0 142) scale(.8)"><g class="go">
+      <g transform="translate(330 668)">
+        <g class="bob">
+          <path d="M-20 -58 Q0 -72 20 -58 L15 0 Q0 8 -15 0 Z" fill="url(#knit)"/>
+          <g class="armA"><path d="M-7 -52 L7 -52 L5 16 L-5 16 Z" fill="url(#knit)"/><circle cx="0" cy="18" r="10" fill="#f3efe6"/></g>
+          <g class="armB"><path d="M-7 -52 L7 -52 L5 16 L-5 16 Z" fill="url(#knit)"/><circle cx="0" cy="18" r="10" fill="#f3efe6"/></g>
+          <circle cx="4" cy="-86" r="31" fill="url(#knit)"/><g transform="translate(8 -84)"><use href="#face"/><ellipse cx="2" cy="18" rx="8" ry="9" fill="#5a2018"/></g>
+          <g fill="#8fd3ff"><path d="M-38 -108 q-8 10 0 14 q8 -4 0 -14Z"/><path d="M-50 -86 q-7 9 0 12 q7 -3 0 -12Z"/></g>
+        </g>
+      </g>
+      <g transform="translate(70 700)">
+        <g class="legA"><path d="M-8 -116 L8 -116 L14 -56 L5 0 L20 6 L-6 6 L2 -56 Z" fill="#3a3140"/></g>
+        <g class="legB"><path d="M-8 -116 L8 -116 L14 -56 L5 0 L20 6 L-6 6 L2 -56 Z" fill="#2c2532"/></g>
+        <g class="bob slow">
+          <path d="M-26 -196 Q10 -226 34 -190 L16 -104 L-16 -104 Z" fill="#3a3140"/>
+          <path d="M-14 -178 L16 -174 M-12 -160 L16 -156 M-10 -142 L14 -138" stroke="#d9cfb8" stroke-width="5" stroke-linecap="round"/>
+          <path d="M18 -192 L78 -164 L128 -184 M20 -184 L74 -142 L122 -148" stroke="#3a3140" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M128 -184 l16 -9 M128 -184 l18 0 M128 -184 l14 9 M122 -148 l16 -8 M122 -148 l18 1 M122 -148 l13 10" stroke="#e8dfc9" stroke-width="5" stroke-linecap="round"/>
+          <path d="M8 -238 Q26 -262 54 -244 L86 -222 Q88 -208 66 -208 L26 -206 Q6 -214 8 -238 Z" fill="#e8dfc9"/>
+          <path d="M46 -209 l5 8 l5 -8 l5 8 l5 -8 l5 8 l5 -8" fill="#fff" stroke="#b9ad92" stroke-width="1.5"/>
+          <circle cx="42" cy="-231" r="8" fill="#1b1620"/><circle cx="44" cy="-231" r="3.5" fill="#ffb53c"/>
+          <path d="M20 -246 Q-4 -282 -22 -330 M6 -274 L-34 -290 M-6 -298 L16 -326 M32 -250 Q40 -292 28 -338 M37 -286 L66 -306 M34 -312 L8 -334" stroke="#bda883" stroke-width="7" fill="none" stroke-linecap="round"/>
+        </g>
+      </g>
+    </g>
+
+    </g>
+    <!-- vuelta: ahora el mono trae un martillo -->
+    <g transform="translate(0 142) scale(.8)"><g class="back">
+      <g transform="translate(70 700) scale(-1 1)">
+        <g class="legA"><path d="M-8 -116 L8 -116 L14 -56 L5 0 L20 6 L-6 6 L2 -56 Z" fill="#3a3140"/></g>
+        <g class="legB"><path d="M-8 -116 L8 -116 L14 -56 L5 0 L20 6 L-6 6 L2 -56 Z" fill="#2c2532"/></g>
+        <g class="bob slow">
+          <path d="M-26 -196 Q10 -226 34 -190 L16 -104 L-16 -104 Z" fill="#3a3140"/>
+          <path d="M-14 -178 L16 -174 M-12 -160 L16 -156 M-10 -142 L14 -138" stroke="#d9cfb8" stroke-width="5" stroke-linecap="round"/>
+          <path d="M18 -190 L52 -246 L40 -300 M-18 -188 L-52 -240 L-40 -296" stroke="#3a3140" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M8 -238 Q26 -262 54 -244 L86 -222 Q88 -208 66 -208 L26 -206 Q6 -214 8 -238 Z" fill="#e8dfc9"/>
+          <ellipse cx="68" cy="-206" rx="11" ry="9" fill="#5a2018"/>
+          <circle cx="42" cy="-232" r="11" fill="#1b1620"/><circle cx="42" cy="-232" r="7" fill="#fff"/><circle cx="39" cy="-232" r="2.6" fill="#1b1620"/>
+          <path d="M20 -246 Q-4 -282 -22 -330 M6 -274 L-34 -290 M-6 -298 L16 -326 M32 -250 Q40 -292 28 -338 M37 -286 L66 -306 M34 -312 L8 -334" stroke="#bda883" stroke-width="7" fill="none" stroke-linecap="round"/>
+          <g fill="#8fd3ff"><path d="M-22 -250 q-9 12 0 16 q9 -4 0 -16Z"/><path d="M-40 -224 q-8 10 0 14 q8 -4 0 -14Z"/></g>
+        </g>
+      </g>
+      <g transform="translate(330 668) scale(-1 1)">
+        <g class="bob">
+          <path d="M-20 -58 Q0 -72 20 -58 L15 0 Q0 8 -15 0 Z" fill="url(#knit)"/>
+          <g class="armA"><path d="M-7 -52 L7 -52 L5 16 L-5 16 Z" fill="url(#knit)"/><circle cx="0" cy="18" r="10" fill="#f3efe6"/></g>
+          <g class="smash"><path d="M4 -56 L46 -92" stroke="#7a4120" stroke-width="14" stroke-linecap="round"/><path d="M40 -80 L62 -150" stroke="#c98f4e" stroke-width="8" stroke-linecap="round"/><rect x="28" y="-184" width="74" height="42" rx="12" fill="#ff5a4d" transform="rotate(17 65 -163)"/><circle cx="47" cy="-92" r="10" fill="#f3efe6"/></g>
+          <circle cx="4" cy="-86" r="31" fill="url(#knit)"/><g transform="translate(8 -84)"><use href="#face"/><path d="M-9 14 Q2 27 13 14 Z" fill="#5a2018"/><path d="M-19 -13 L-4 -8 M19 -13 L4 -8" stroke="#22261f" stroke-width="4" stroke-linecap="round"/></g>
+        </g>
+      </g>
+    </g>
+
+    </g>
+    <!-- arboles de delante -->
+    <path d="M0 770 Q360 720 760 762 T1600 742 V900 H0 Z" fill="#1a4537"/>
+    <g fill="#1f5641"><use href="#pine" transform="translate(-10 800) scale(1.25)"/><use href="#pine" transform="translate(1620 790) scale(1.35)"/></g>
+
+    <!-- mono que trepa -->
+    <g transform="translate(60 130)">
+    <path d="M1180 880 Q1196 560 1176 250 L1226 250 Q1222 560 1244 880 Z" fill="#5d3b22"/>
+    <g fill="#24634a"><circle cx="1200" cy="230" r="98"/><circle cx="1116" cy="268" r="66"/><circle cx="1290" cy="262" r="72"/><circle cx="1206" cy="150" r="70"/></g>
+    <g class="climb"><g transform="translate(1210 690)">
+      <path d="M-24 -30 Q-52 -70 -26 -96 M24 -20 Q56 -50 30 -76" stroke="#2f6488" stroke-width="17" fill="none" stroke-linecap="round"/>
+      <circle cx="-24" cy="-98" r="11" fill="#f3efe6"/><circle cx="29" cy="-78" r="11" fill="#f3efe6"/>
+      <path d="M-26 -44 Q0 -58 26 -44 L20 26 Q0 36 -20 26 Z" fill="url(#knit2)"/><circle cx="0" cy="-72" r="33" fill="url(#knit2)"/><g transform="translate(0 -70)"><use href="#face"/><path d="M-9 15 Q0 23 9 15" stroke="#22261f" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+    </g></g></g>
+
+    <!-- monos en lianas -->
+    <g class="swing one"><path d="M250 -20 V420" stroke="#3f7a4d" stroke-width="9"/><g transform="translate(250 470)">
+      <path d="M-14 -40 Q-34 -80 -3 -112 M16 -40 Q32 -64 4 -88" stroke="#a1402c" stroke-width="17" fill="none" stroke-linecap="round"/><circle cx="0" cy="-114" r="11" fill="#f3efe6"/><circle cx="2" cy="-86" r="11" fill="#f3efe6"/>
+      <path d="M-26 14 Q0 0 26 14 L20 82 Q0 92 -20 82 Z" fill="url(#knit3)"/><circle cx="0" cy="-14" r="33" fill="url(#knit3)"/><g transform="translate(0 -12)"><use href="#face"/><path d="M-10 13 Q0 29 10 13 Z" fill="#5a2018"/></g></g></g>
+    <g class="swing two"><path d="M1370 -20 V330" stroke="#3f7a4d" stroke-width="8"/><g transform="translate(1370 376) scale(.88)">
+      <path d="M-14 -40 Q-34 -80 -3 -112 M16 -40 Q32 -64 4 -88" stroke="#6f3916" stroke-width="17" fill="none" stroke-linecap="round"/><circle cx="0" cy="-114" r="11" fill="#f3efe6"/><circle cx="2" cy="-86" r="11" fill="#f3efe6"/>
+      <path d="M-26 14 Q0 0 26 14 L20 82 Q0 92 -20 82 Z" fill="url(#knit)"/><circle cx="0" cy="-14" r="33" fill="url(#knit)"/><g transform="translate(0 -12)"><use href="#face"/><path d="M-10 13 Q0 29 10 13 Z" fill="#5a2018"/></g></g></g>
+
+    <!-- mono que saluda, sentado en un tronco -->
+    <g transform="translate(560 836)">
+      <rect x="-112" y="4" width="224" height="50" rx="25" fill="#5d3b22"/><circle cx="96" cy="29" r="22" fill="#a9794c"/><circle cx="96" cy="29" r="12" fill="none" stroke="#7a5230" stroke-width="3"/>
+      <path d="M22 -52 Q46 -20 30 4" stroke="#7a4120" stroke-width="18" fill="none" stroke-linecap="round"/><circle cx="29" cy="6" r="11" fill="#f3efe6"/>
+      <path d="M-28 -62 Q0 -76 28 -62 L22 6 Q0 16 -22 6 Z" fill="url(#knit)"/>
+      <g class="hand"><path d="M-24 -56 L-54 -120" stroke="#7a4120" stroke-width="18" stroke-linecap="round"/><circle cx="-56" cy="-126" r="13" fill="#f3efe6"/></g>
+      <circle cx="0" cy="-94" r="36" fill="url(#knit)"/><g transform="translate(0 -92) scale(1.1)"><use href="#face"/><path d="M-10 13 Q0 28 10 13 Z" fill="#5a2018"/></g>
+      <path d="M-34 -118 Q0 -152 34 -118 Z" fill="#ffc93c"/><rect x="-42" y="-122" width="84" height="9" rx="4" fill="#e0a526"/>
+    </g>
+    <path d="M0 872 Q400 846 820 868 T1600 858 V900 H0 Z" fill="#14352d"/>
+  </svg>
+
+  <div class="front">
+    <h1>MonoTag</h1>
+    <p class="lead">Corre, trepa y pelea usando tus brazos. Y si oyes al Wendigo, no mires atrás.</p>
+    <ul class="gets">
+      <li><a class="get" data-for="windows">
+        <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M4 9l16-2.300v14H4zM22.500 6.300L40 4v16.700H22.500zM4 23.300h16v14L4 35zM22.500 23.300H40V40l-17.500-2.400z" fill="#2f6488"/></svg>
+        <div><b>Windows</b><span>Teclado y ratón</span></div></a></li>
+      <li><a class="get" data-for="vr">
+        <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M7 14h30a5 5 0 0 1 5 5v9a5 5 0 0 1-5 5h-7.500l-4-5.500a4.400 4.400 0 0 0-7 0l-4 5.500H7a5 5 0 0 1-5-5v-9a5 5 0 0 1 5-5z" fill="#8a4b22"/><path d="M9 13q13-9 26 0" stroke="#5a2f12" stroke-width="4" fill="none"/><circle cx="13" cy="22.500" r="4" fill="#f8ecd6"/><circle cx="31" cy="22.500" r="4" fill="#f8ecd6"/></svg>
+        <div><b>Realidad virtual</b><span>Meta Quest 2, 3 y 3S</span></div></a></li>
+      <li><a class="get" data-for="celular">
+        <svg viewBox="0 0 44 44" aria-hidden="true"><rect x="11" y="3" width="22" height="38" rx="5" fill="#2c6a49"/><rect x="14" y="8" width="16" height="25" rx="2" fill="#f8ecd6"/><circle cx="22" cy="37" r="1.800" fill="#f8ecd6"/></svg>
+        <div><b>Celular</b><span>Android</span></div></a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <section>
+    <h2>Tus brazos son tus piernas</h2>
+    <p>En realidad virtual empujas el suelo con las manos para correr y te agarras a los árboles para trepar. En el celular, cada dedo es un brazo. Y en Windows juegas con teclado y ratón.</p>
+    <p>Junta bananas, compra trajes y monstruos, vota el mapa con tus amigos e intenta escapar.</p>
+    <p>En «Sé el monstruo» puedes aguantar tres minutos, encender los generadores o conseguir las llaves. También puedes descubrir cuál de tus amigos es el monstruo secreto, o escapar de una infección que convierte en monstruo a quien atrapa.</p>
+    <div class="shots" id="shots"></div>
+  </section>
+
+  <section id="instalar">
+    <h2>Cómo se instala</h2>
+    <details data-help="windows"><summary>Windows</summary><ol>
+      <li>Descarga el archivo y haz clic derecho sobre él. Elige «Extraer todo».</li>
+      <li>Abre la carpeta y haz doble clic en <strong>MonoTag</strong>.</li>
+      <li>Si Windows avisa de que no conoce el programa, es porque es un juego nuevo hecho en casa. Si te lo descargaste de esta página, pulsa «Más información» y «Ejecutar de todas formas».</li></ol></details>
+    <details data-help="vr"><summary>Realidad virtual</summary><ol id="vr-steps"></ol></details>
+    <details data-help="celular"><summary>Celular Android</summary><ol>
+      <li>Abre esta página en tu celular y toca el botón <strong>Celular</strong>.</li>
+      <li>Abre el archivo descargado. Si te lo pide, permite instalar apps desde tu navegador.</li>
+      <li>Toca «Instalar». Es normal que Android avise de que la app no viene de la Play Store.</li></ol>
+      <p>Por ahora no funciona en iPhone.</p></details>
+  </section>
+
+  <footer>
+    <p>MonoTag es un juego gratis hecho por un fan de los juegos de monos. No está hecho por Gorilla Tag ni tiene relación con ellos.</p>
+    <p>Si eres menor de edad, juega en línea con amigos que conozcas y con permiso de tu familia. El micrófono se puede apagar en cualquier momento.</p>
+  </footer>
+</main>
+
+<script>
+  // Los enlaces de descarga. Vacio = "Muy pronto".
+  const LINKS = { windows: "", vr: "", celular: "" };
+  // Realidad virtual: "pc" = se juega con el computador (archivo de Windows); "quest" = app para las gafas solas.
+  const VR = "pc";
+  const SHOTS = [["pueblo.jpg", "El pueblo en los árboles"], ["cascada.jpg", "La cascada medieval"], ["baile.jpg", "La casa de baile"], ["carrera.jpg", "El circuito"], ["fabrica.jpg", "La fábrica abandonada"]];
+
+  const phone = /Android/i.test(navigator.userAgent), quest = /Quest|OculusBrowser/i.test(navigator.userAgent);
+  const mine = quest ? "vr" : phone ? "celular" : /Windows/i.test(navigator.userAgent) ? "windows" : "";
+  for (const a of document.querySelectorAll(".get")) {
+    const what = a.dataset.for;
+    if (LINKS[what]) a.href = LINKS[what];
+    else { a.classList.add("soon"); a.setAttribute("aria-disabled", "true"); a.querySelector("span").textContent = "Muy pronto"; }
+    if (what === mine && LINKS[what]) a.classList.add("mine");
+  }
+  const help = document.querySelector(`details[data-help="${mine || "windows"}"]`);
+  if (help) help.open = true;
+
+  document.getElementById("vr-steps").innerHTML = VR === "quest"
+    ? "<li>Pide a un adulto que active el «modo de desarrollador» de las gafas en la app Meta Horizon.</li><li>Descarga el archivo e instálalo con SideQuest y un cable USB.</li><li>En las gafas, abre Biblioteca, «Orígenes desconocidos» y <strong>MonoTag</strong>.</li>"
+    : "<li>Descarga el juego en un computador con Windows y extrae todo.</li><li>Conecta tus Quest al computador con Meta Quest Link o Steam Link.</li><li>Con las gafas ya conectadas, abre <strong>MonoTag</strong> y póntelas.</li>";
+
+  document.getElementById("shots").innerHTML = SHOTS.map(([file, text]) =>
+    `<figure><img src="${file}" alt="${text}" loading="lazy"><figcaption>${text}</figcaption></figure>`).join("");
+</script>
+</body>
+</html>
